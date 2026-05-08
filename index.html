@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minesweeper — Classic Puzzle - Rediscover the Challenge</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #F5F0E8;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #5C4033 0%, #8B6914 100%);
+      color: #fff;
+      text-align: center;
+      padding: 60px 20px 48px;
+    }
+    .hero h1 {
+      font-size: 44px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 span { color: #FFD166; }
+    .hero .subtitle {
+      font-size: 20px;
+      color: #f0e6d0;
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 14px;
+      color: #fff8ee;
+    }
+
+    /* Screenshots */
+    .screenshots-section {
+      padding: 48px 20px;
+      text-align: center;
+    }
+    .screenshots-section h2 {
+      font-size: 28px;
+      color: #3E2723;
+      margin-bottom: 32px;
+    }
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .screenshot-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .screenshot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    }
+    .screenshot-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      background: #e8ddd0;
+    }
+    .screenshot-card .label {
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* Features */
+    .features-section {
+      padding: 48px 20px;
+      background: #fff;
+    }
+    .features-section .inner { max-width: 860px; margin: 0 auto; }
+    .features-section h2 {
+      font-size: 28px;
+      color: #3E2723;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) { .features-grid { grid-template-columns: 1fr; } }
+    .feature-item {
+      background: #FFF8EE;
+      border: 1px solid #E8D5B8;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .feature-item h3 { color: #8B6914; font-size: 16px; margin-bottom: 6px; }
+    .feature-item p { color: #555; font-size: 14px; }
+
+    /* Description */
+    .description-section { padding: 48px 20px; }
+    .description-section .inner {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .description-section h2 { font-size: 24px; color: #3E2723; margin-bottom: 16px; }
+    .description-section p { margin-bottom: 14px; color: #444; }
+
+    /* Info Box */
+    .info-box {
+      background: #3E2723;
+      color: #fff;
+      padding: 36px 20px;
+      text-align: center;
+    }
+    .info-box h3 { font-size: 20px; margin-bottom: 16px; color: #FFD166; }
+    .info-box .info-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .info-box .info-item { text-align: center; }
+    .info-box .info-item strong { display: block; color: #FFD166; font-size: 13px; margin-bottom: 4px; }
+    .info-box .info-item span { font-size: 15px; }
+
+    /* CTA */
+    .cta {
+      background: #F5F0E8;
+      text-align: center;
+      padding: 26px 16px 40px;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #8B6914;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1em;
+      border-radius: 999px;
+      padding: 14px 36px;
+      transition: background .2s, transform .2s;
+    }
+    .btn:hover { background: #A07B1A; transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>MINE<span>SWEEPER</span></h1>
+    <p class="subtitle">Classic Puzzle — Rediscover the Timeless Challenge</p>
+    <div class="badge">Logic-Based Puzzle Game</div>
+  </div>
+
+  <div class="screenshots-section">
+    <h2>Gameplay</h2>
+    <div class="screenshots-grid">
+      <div class="screenshot-card">
+        <img src="screenshots_65/01_menu.png" alt="Main Menu" />
+        <div class="label">Main Menu</div>
+      </div>
+      <div class="screenshot-card">
+        <img src="screenshots_65/02_gameplay.png" alt="Gameplay" />
+        <div class="label">Gameplay</div>
+      </div>
+      <div class="screenshot-card">
+        <img src="screenshots_65/03_start.png" alt="New Game" />
+        <div class="label">New Game</div>
+      </div>
+      <div class="screenshot-card">
+        <img src="screenshots_65/04_gameover.png" alt="Game Over" />
+        <div class="label">Game Over</div>
+      </div>
+      <div class="screenshot-card">
+        <img src="screenshots_65/05_levels.png" alt="Level Select" />
+        <div class="label">Level Select</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-section">
+    <div class="inner">
+      <h2>Features</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <h3>Classic Gameplay</h3>
+          <p>The timeless minesweeper experience with intuitive tap controls. Reveal cells, read number clues, and flag mines.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Level Progression</h3>
+          <p>Work your way through increasingly challenging levels. Earn up to 3 stars per level — collect all 150 stars!</p>
+        </div>
+        <div class="feature-item">
+          <h3>Strategic Tools</h3>
+          <p>Real-time timer tracks your speed. Mine counter shows remaining threats. Plan your strategy and beat your best time.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Beautiful Design</h3>
+          <p>Handcrafted wooden theme with warm, earthy tones. Every element features a cohesive rustic aesthetic.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Progressive Difficulty</h3>
+          <p>Start with smaller grids and work up to larger, more complex minefields. Each level offers a new challenge.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Offline Play</h3>
+          <p>No internet required. Play anywhere, anytime. Your progress is always saved locally on your device.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="description-section">
+    <div class="inner">
+      <h2>About the Game</h2>
+      <p>Welcome to Minesweeper — the classic puzzle game you know and love, reimagined with a beautiful rustic wooden theme.</p>
+      <p>Tap any cell to reveal what's underneath. Numbers tell you how many mines are hidden in adjacent cells. Use logic and deduction to flag all the mines without triggering any! Clear the entire grid to win.</p>
+      <p>Perfect for puzzle lovers of all ages. Whether you're a minesweeper veteran or trying it for the first time, this game offers hours of brain-teasing entertainment.</p>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <h3>App Information</h3>
+    <div class="info-grid">
+      <div class="info-item">
+        <strong>Genre</strong>
+        <span>Puzzle / Strategy</span>
+      </div>
+      <div class="info-item">
+        <strong>Compatibility</strong>
+        <span>iOS 13.0+</span>
+      </div>
+      <div class="info-item">
+        <strong>Age Rating</strong>
+        <span>4+</span>
+      </div>
+      <div class="info-item">
+        <strong>Language</strong>
+        <span>English</span>
+      </div>
+      <div class="info-item">
+        <strong>Version</strong>
+        <span>1.0</span>
+      </div>
+      <div class="info-item">
+        <strong>Privacy</strong>
+        <span>No Data Collection</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <a class="btn" href="https://apps.apple.com/app/idYOUR_APP_ID" aria-label="Download on the App Store">Download on the App Store</a>
+  </div>
+
+</body>
+</html>
